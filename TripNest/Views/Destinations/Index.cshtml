@@ -1,0 +1,42 @@
+﻿
+@model IEnumerable<TripNest.Models.Destination>
+
+@{
+    ViewData["Title"] = "Destinations";
+}
+
+<h1>Destinations</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>City</th>
+            <th>Country</th>
+            <th>Arrival Date</th>
+            <th>Activities</th>
+            <th>Trip</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.City</td>
+                <td>@item.Country</td>
+                <td>@item.ArrivalDate.ToShortDateString()</td>
+                <td>@item.Activities</td>
+                <td>@item.Trip?.TripName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.DestinationId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.DestinationId">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.DestinationId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
