@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TripNest.Data;
@@ -41,12 +42,14 @@ namespace TripNest.Controllers
         }
 
         // GET: Trips/Create
+        [Authorize]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: Trips/Create
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -63,6 +66,7 @@ namespace TripNest.Controllers
         }
 
         // GET: Trips/Edit/5
+        [Authorize]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -81,6 +85,7 @@ namespace TripNest.Controllers
         }
 
         // POST: Trips/Edit/5
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
@@ -118,6 +123,7 @@ namespace TripNest.Controllers
         }
 
         // GET: Trips/Delete/5
+        [Authorize]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -137,6 +143,7 @@ namespace TripNest.Controllers
         }
 
         // POST: Trips/Delete/5
+        [Authorize]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

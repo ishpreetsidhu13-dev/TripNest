@@ -7,9 +7,12 @@
 
 <h1>Trips</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+}
 
 <table class="table">
     <thead>
@@ -18,7 +21,7 @@
             <th>Start Date</th>
             <th>End Date</th>
             <th>Budget</th>
-            <th></th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -30,9 +33,19 @@
                 <td>@item.EndDate.ToShortDateString()</td>
                 <td>@item.Budget</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@item.TripId">Edit</a> |
-                    <a asp-action="Details" asp-route-id="@item.TripId">Details</a> |
-                    <a asp-action="Delete" asp-route-id="@item.TripId">Delete</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.TripId">Edit</a>
+                        <span> | </span>
+                    }
+
+                    <a asp-action="Details" asp-route-id="@item.TripId">Details</a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span> | </span>
+                        <a asp-action="Delete" asp-route-id="@item.TripId">Delete</a>
+                    }
                 </td>
             </tr>
         }
