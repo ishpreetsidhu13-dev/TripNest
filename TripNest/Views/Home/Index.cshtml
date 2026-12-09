@@ -3,23 +3,49 @@
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome to the TripNest website.</h1>
+<section class="hero">
+    <h1>Your Next Adventure Starts Here</h1>
 
-    <h3>Your Vacation Itinerary Planner</h3>
-
-    <p>
-        Your Vacation Itinerary Planner is a comprehensive resource for planning your holiday.
-    </p>
+    <h3>Welcome to TripNest</h3>
 
     <p>
-        You can keep track of upcoming trips,
-        Plan travel dates, budget and destinations.
+        Your personal vacation itinerary planner.
+        Organize your trips, manage your budget and
+        discover exciting destinations.
     </p>
 
-    <p>
-        Each trip may have multiple destinations,
-        To make planning your trip easier.
-        remember and think about the activities that you want to enjoy.
-    </p>
-</div>
+    <a asp-controller="Trips" asp-action="Index"
+       class="btn btn-primary">
+        Explore Trips
+    </a>
+
+    <a asp-controller="Destinations" asp-action="Index"
+       class="btn btn-outline-primary">
+        View Destinations
+    </a>
+</section>
+
+<section class="row text-center mt-5">
+
+    <div class="col-md-4 mb-3">
+        <h3>Plan Your Trips</h3>
+        <p>
+            Organize upcoming vacations and travel dates.
+        </p>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <h3>Explore Destinations</h3>
+        <p>
+            Keep track of cities, countries and activities.
+        </p>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <h3>Manage Your Budget</h3>
+        <p>
+            Plan your travel expenses in one convenient place.
+        </p>
+    </div>
+
+</section>

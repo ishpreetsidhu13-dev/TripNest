@@ -1,31 +1,142 @@
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5efe3;
+    color: #20352b;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Navigation */
+
+.navbar {
+    background-color: #244d3c;
+    padding: 15px 0;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-brand {
+    color: white !important;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    color: white !important;
+}
+
+    .navbar .nav-link:hover {
+        color: #d0e3d1 !important;
+    }
+
+/* Headings */
+
+h1, h2, h3, h4 {
+    color: #244d3c;
+    font-weight: 600;
+}
+
+/* Home page */
+
+.hero {
+    background-color: #e2eadc;
+    padding: 70px 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+    .hero h1 {
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        margin-bottom: 25px;
+    }
+
+/* Links */
+
+a {
+    color: #244d3c;
+}
+
+    a:hover {
+        color: #47785b;
+    }
+
+/* Buttons */
+
+.btn-primary {
+    background-color: #244d3c;
+    border-color: #244d3c;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: #20352b;
+        border-color: #20352b;
+    }
+
+.btn-outline-primary {
+    color: #244d3c;
+    border-color: #244d3c;
+}
+
+    .btn-outline-primary:hover {
+        background-color: #244d3c;
+        border-color: #244d3c;
+        color: white;
+    }
+
+/* Tables */
+
+.table {
+    background-color: white;
+    margin-top: 20px;
+}
+
+    .table thead th {
+        background-color: #244d3c;
+        color: white;
+    }
+
+    .table td,
+    .table th {
+        padding: 14px;
+    }
+
+/* Forms */
+
+.form-control,
+.form-select {
+    border: 1px solid #8faf92;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #244d3c;
+        box-shadow: 0 0 0 0.2rem #d0e3d1;
+    }
+
+/* Footer */
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #244d3c;
+    color: white;
+    text-align: center;
+    line-height: 60px;
 }
